@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheCanLearn — Empowering African Refugee Girls</title>
+  <meta name="description"
+        content="SheCanLearn supports African refugee school girls with education, life skills, and age-appropriate sexuality education in camps and host communities.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brandBlue: '#1b9ac7',
+            brandPink: '#c63a96',
+            brandIndigo: '#123962',
+            brandNavy: '#041325',
+            brandGreen: '#6cc049',
+            brandOrange: '#f7763e',
+            brandPurple: '#8c3fdb',
+            teal: {
+              600: '#0d9488'
+            }
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -20px) scale(1.05)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' }
+            },
+            flicker: {
+              '0%, 100%': { opacity: 1 },
+              '50%': { opacity: 0.5 }
+            }
+          },
+          animation: {
+            blob: 'blob 14s ease-in-out infinite',
+            float: 'float 8s ease-in-out infinite',
+            flicker: 'flicker 3.5s linear infinite'
+          },
+          boxShadow: {
+            glow: '0 25px 80px rgba(15, 23, 42, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <!-- Tiny global styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-slate-900 font-inter antialiased">
+  <div class="relative isolate overflow-hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-3">
+          <!-- Logo -->
+          <a href="#home" class="flex items-center gap-3">
+            <img src="./assets/logos/logo.jpg"
+                 alt="SheCanLearn logo"
+                 class="h-10 w-10 rounded-lg object-cover ring-1 ring-slate-200">
+            <span class="text-xl font-bold text-brandNavy">SheCanLearn</span>
+          </a>
+
+          <!-- Navigation (Desktop) -->
+          <nav id="desktopNav"
+               class="hidden lg:flex items-center gap-1 rounded-full bg-slate-100/80 p-1 ring-1 ring-slate-200/70">
+            <a href="#home" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="home">Home</a>
+            <a href="#about-us-section" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="about">About</a>
+            <a href="#vision" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="visionMission">Vision & Mission</a>
+            <a href="#programs-section" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="programmes">Programmes</a>
+            <a href="#impact-section" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="impact">Impact</a>
+            <a href="#get-involved-section" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="support">Support</a>
+            <a href="#contact-form" class="px-4 py-2 rounded-full text-base font-medium text-slate-700 hover:bg-white hover:text-brandIndigo hover:shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandBlue/40" data-i18n="contact">Contact</a>
+          </nav>
+
+          <!-- Right side actions -->
+          <div class="flex items-center gap-2">
+            <div class="hidden lg:flex items-center gap-2 rounded-full bg-slate-100/80 px-3 py-2 ring-1 ring-slate-200/70">
+              <i class="fas fa-globe text-slate-600"></i>
+              <span id="languageLabel" class="text-base font-medium text-slate-700" data-i18n="language">Language</span>
+              <select id="languageSelector" class="border-0 bg-transparent text-slate-700 focus:outline-none text-base cursor-pointer">
+                <option value="en">English</option>
+                <option value="ar">Arabic</option>
+                <option value="fr">French</option>
+              </select>
+            </div>
+
+            <a href="#get-involved-section"
+               class="hidden lg:inline-flex items-center justify-center rounded-full bg-brandOrange px-5 py-2 text-base font-semibold text-white shadow-md hover:bg-brandOrange/90 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brandOrange/40"
+               data-i18n="give">Give</a>
+
+            <button id="mobileToggle"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 hover:text-brandBlue transition lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden hidden">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-2 text-base font-medium text-slate-800">
+            <a href="#home" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="home">Home</a>
+            <a href="#about-us-section" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="about">About</a>
+            <a href="#vision" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="visionMission">Vision & Mission</a>
+            <a href="#programs-section" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="programmes">Programmes</a>
+            <a href="#impact-section" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="impact">Impact</a>
+            <a href="#get-involved-section" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="support">Support</a>
+            <a href="#contact-form" class="nav-link rounded-xl px-4 py-3 hover:bg-slate-100 transition" data-i18n="contact">Contact</a>
+
+            <div class="mt-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <i class="fas fa-globe text-slate-600"></i>
+              <span id="languageLabelMobile" class="text-base text-slate-700" data-i18n="language">Language</span>
+              <select id="languageSelectorMobile" class="ml-auto border border-slate-200 rounded-lg px-3 py-2 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue/40">
+                <option value="en">English</option>
+                <option value="ar">Arabic</option>
+                <option value="fr">French</option>
+              </select>
+            </div>
+
+            <a href="#get-involved-section"
+               class="mt-2 rounded-xl bg-brandOrange px-6 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-brandOrange/90 transition"
+               data-i18n="give">Give</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative" id="main-content">
+      <!-- Home -->
+      <section id="home" class="relative overflow-hidden">
+        <div class="grid lg:grid-cols-2 min-h-[600px]">
+          <!-- Left Side - Teal Background -->
+          <div class="bg-teal-600 text-white flex items-center px-8 py-16 lg:px-12 lg:py-20">
+            <div class="max-w-xl space-y-6" data-animate>
+              <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                Empowering Refugee Girls Through Education
+              </h1>
+              <p class="text-lg lg:text-xl text-white/90 leading-relaxed">
+                Supporting African refugee girls with education, scholarships, and safe spaces across East Africa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Side - Image with Overlay Button -->
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80"
+                 alt="Sudanese girls learning"
+                 class="h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <!-- Overlay Button -->
+            <a id="heroDonateBtn" href="#get-involved-section" 
+               class="absolute left-8 top-1/2 -translate-y-1/2 rounded-full bg-brandOrange px-8 py-4 text-white font-semibold shadow-xl hover:bg-brandOrange/90 transition-all hover:scale-105 flex items-center gap-2">
+              <span data-i18n="donateNow">Donate Now</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vision & Mission -->
+      <section id="vision" class="py-16 bg-white" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <img src="./assets/Vision_image.jpg" 
+                 alt="Our Vision" 
+                 class="rounded-2xl w-full h-80 object-cover shadow-xl">
+          </div>
+          <div>
+            <h2 class="text-3xl font-semibold text-brandNavy">Our Vision</h2>
+            <p class="mt-4 text-lg text-slate-600">
+              A world where displacement no longer disrupts education. Where refugee girls complete secondary school and lead economic change in their communities.
+            </p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Mission -->
+      <section id="mission" class="py-16 bg-slate-50" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-3xl font-semibold text-brandNavy">Our Mission</h2>
+            <p class="mt-4 text-lg text-slate-600">
+              Empowering African refugee girls to complete secondary school through education, scholarships, and mentorship.
+            </p>
+            <p class="mt-4 text-base text-slate-600">
+              <strong>Where:</strong> Sudan, Ethiopia, Kenya, Rwanda, Uganda, South Sudan
+            </p>
+            <p class="mt-4 text-base text-slate-600">
+              <strong>How:</strong>
+            </p>
+            <ul class="mt-3 space-y-2 text-base text-slate-600">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 rounded-full bg-brandBlue flex-shrink-0"></span>
+                <span><strong class="text-brandNavy">Learning Support</strong> — Digital learning and tutoring</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 rounded-full bg-brandBlue flex-shrink-0"></span>
+                <span><strong class="text-brandNavy">Scholarships</strong> — School fees and materials</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 rounded-full bg-brandBlue flex-shrink-0"></span>
+                <span><strong class="text-brandNavy">Mentorship</strong> — Safe spaces and leadership development</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <img src="./assets/Mission_image.jpg" 
+                 alt="Our Mission" 
+                 class="rounded-2xl w-full h-96 object-cover shadow-xl">
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Programmes -->
+      <section id="programs-section" class="py-16 bg-white" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-semibold text-brandNavy">Our Programmes</h2>
+          <p class="mt-2 text-slate-600">Ages 11–16 | Sudan/Kenya | Hybrid delivery</p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="rounded-2xl overflow-hidden bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="./assets/safe learning hub_image.jpg" 
+                 alt="Safe Learning Hub" 
+                 class="w-full h-56 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brandNavy">Safe Learning Hubs</h3>
+              <p class="mt-2 text-sm text-slate-600">Solar-powered digital learning spaces</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="./assets/scholarships&rentetion_images.jpg" 
+                 alt="Scholarships & Retention" 
+                 class="w-full h-56 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brandNavy">Scholarships &amp; Retention</h3>
+              <p class="mt-2 text-sm text-slate-600">Financial support for school fees and materials</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="./assets/Digital&enterprenuership.jpg" 
+                 alt="Digital & Entrepreneurship" 
+                 class="w-full h-56 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brandNavy">Digital &amp; Entrepreneurship</h3>
+              <p class="mt-2 text-sm text-slate-600">Skills for economic independence</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="./assets/mentorship&life skills.jpg" 
+                 alt="Mentorship & Life Skills" 
+                 class="w-full h-56 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brandNavy">Mentorship &amp; Life Skills</h3>
+              <p class="mt-2 text-sm text-slate-600">Leadership and confidence building</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 7. Impact & Results -->
+      <section id="impact-section" class="py-16 bg-slate-50" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-semibold text-brandNavy">Impact &amp; Results</h2>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="mt-8 grid gap-6 md:grid-cols-4">
+          <article class="group rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-lg transition hover:-translate-y-1 hover:border-brandBlue/30 hover:shadow-xl">
+            <p class="text-4xl font-bold text-brandBlue">200+</p>
+            <h3 class="mt-2 text-lg font-semibold text-brandNavy">Girls Supported</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Girls enrolled across East Africa
+            </p>
+          </article>
+
+          <article class="group rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-lg transition hover:-translate-y-1 hover:border-brandBlue/30 hover:shadow-xl">
+            <p class="text-4xl font-bold text-brandGreen">92%</p>
+            <h3 class="mt-2 text-lg font-semibold text-brandNavy">Attendance Rate</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Average monthly attendance
+            </p>
+          </article>
+
+          <article class="group rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-lg transition hover:-translate-y-1 hover:border-brandBlue/30 hover:shadow-xl">
+            <p class="text-4xl font-bold text-brandOrange">88%</p>
+            <h3 class="mt-2 text-lg font-semibold text-brandNavy">Retention Rate</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Year-over-year retention
+            </p>
+          </article>
+
+          <article class="group rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-lg transition hover:-translate-y-1 hover:border-brandBlue/30 hover:shadow-xl">
+            <p class="text-4xl font-bold text-brandPink">100%</p>
+            <h3 class="mt-2 text-lg font-semibold text-brandNavy">Safeguarding Coverage</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Safeguarding and protection coverage
+            </p>
+          </article>
+        </div>
+
+        <!-- Case Study & Testimonials -->
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <article class="relative overflow-hidden rounded-2xl shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" 
+                 alt="Amina's story - Sudanese girl" 
+                 class="w-full h-64 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+              <span class="text-xs font-semibold uppercase tracking-wide text-white/80">Case Study</span>
+              <h3 class="text-2xl font-semibold mt-2">Amina's Journey</h3>
+              <p class="text-sm text-white/90 mt-2">From struggling with math to leading coding clubs</p>
+              <p class="text-sm italic mt-3">"When someone believes in you, you start believing in yourself."</p>
+              <p class="text-xs mt-1 text-white/70">— Amina, 15, Kakuma Camp</p>
+            </div>
+          </article>
+
+          <div class="space-y-6">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
+              <p class="text-base text-slate-600 italic">
+                "SheCanLearn helps keep our girls in school. Attendance has improved and girls are more confident."
+              </p>
+              <p class="mt-3 text-sm font-semibold text-brandBlue">Grace, Head Teacher</p>
+              <p class="text-xs text-slate-500">Adjumani, Uganda</p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
+              <p class="text-base text-slate-600 italic">
+                "The scholarship removed our biggest worry. My daughter's confidence has grown."
+              </p>
+              <p class="mt-3 text-sm font-semibold text-brandBlue">Parent</p>
+              <p class="text-xs text-slate-500">Kakuma, Kenya</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-brandGreen/10 p-6 border border-brandGreen/20">
+          <p class="text-sm font-semibold text-brandNavy mb-2">Impact Measurement</p>
+          <p class="text-sm text-slate-600">
+            We track attendance, retention, and academic progress. All data is verified through school records and regular monitoring. Photos and stories shared with informed consent.
+          </p>
+        </div>
+        </div>
+      </section>
+
+      <!-- 4. About Us -->
+      <section id="about-us-section" class="py-16 bg-slate-50 space-y-10" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="rounded-2xl bg-white p-8 shadow-lg">
+          <h2 class="text-3xl font-semibold text-brandNavy mb-8">About Us</h2>
+          
+          <!-- Founders' Story -->
+          <div class="grid lg:grid-cols-2 gap-8 items-center mb-12">
+            <div>
+              <img src="./assets/Member-1.jpg" 
+                   alt="Founder Resala Rashid Ayoub" 
+                   class="rounded-2xl w-full h-80 object-cover shadow-xl">
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-brandNavy">Our Story</h3>
+              <p class="mt-4 text-lg text-slate-600">
+                Founded by Resala Rashid Ayoub, a refugee with lived experience. We address the barriers that force girls out of school: financial constraints, early marriage, and lack of safe spaces.
+              </p>
+            </div>
+          </div>
+
+          <!-- Organization -->
+          <div class="grid md:grid-cols-2 gap-8 mt-8">
+            <div>
+              <h3 class="text-xl font-semibold text-brandNavy mb-3">Leadership</h3>
+              <p class="text-base text-slate-600">
+                Led by refugee women and allies with expertise in education, program management, and finance.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-brandNavy mb-3">Governance</h3>
+              <p class="text-base text-slate-600">
+                Registered as a <strong>Voluntary Relief Agency</strong> with board oversight, financial audits, and transparent reporting.
+              </p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section id="team-section" class="py-16 bg-white" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-semibold text-brandNavy">Our Team</h2>
+            <p class="mt-2 text-slate-600">Dedicated professionals committed to empowering refugee girls</p>
+          </div>
+
+          <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Team Member 1 -->
+            <div class="text-center">
+              <img src="./assets/Member-1.jpg" 
+                   alt="Team member" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Resala Rashid Ayoub</h3>
+              <p class="text-sm text-slate-600 mt-1">Founder & Director</p>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="text-center">
+              <img src="./assets/Member-2.jpg" 
+                   alt="Joshua Malong" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Joshua Malong</h3>
+              <p class="text-sm text-slate-600 mt-1">Co‑founder & Program Manager</p>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="text-center">
+              <img src="./assets/Member-3.jpg" 
+                   alt="Team member" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Sabir Abdulrahman</h3>
+              <p class="text-sm text-slate-600 mt-1">Finance Manager</p>
+            </div>
+
+            <!-- Team Member 4 -->
+            <div class="text-center">
+              <img src="./assets/Member-4.jpg" 
+                   alt="Team member" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Islam Omar</h3>
+              <p class="text-sm text-slate-600 mt-1">Communications Officer</p>
+            </div>
+
+            <!-- Team Member 5 -->
+            <div class="text-center">
+              <img src="./assets/Member-5.jpg" 
+                   alt="Team member" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Simon Matuek</h3>
+              <p class="text-sm text-slate-600 mt-1">Mentorship Lead</p>
+            </div>
+
+            <!-- Team Member 6 -->
+            <div class="text-center">
+              <img src="./assets/Member-6.jpg" 
+                   alt="Team member" 
+                   class="w-48 h-48 rounded-full object-cover mx-auto mb-4 shadow-lg">
+              <h3 class="text-lg font-semibold text-brandNavy">Kunda</h3>
+              <p class="text-sm text-slate-600 mt-1">Education Coordinator</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partners -->
+      <section id="partners-section" class="py-16 bg-slate-50" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-semibold text-brandNavy">Our Partners</h2>
+            <p class="mt-2 text-slate-600">Working together to create lasting impact</p>
+          </div>
+
+          <div class="grid gap-8 md:grid-cols-3 items-center justify-items-center">
+            <div class="flex items-center justify-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition">
+              <img src="./assets/Partner-1.png" 
+                   alt="Partner 1" 
+                   class="max-h-20 object-contain">
+            </div>
+            <div class="flex items-center justify-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition">
+              <img src="./assets/Partner-2.jpg" 
+                   alt="Partner 2" 
+                   class="max-h-20 object-contain">
+            </div>
+            <div class="flex items-center justify-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition">
+              <img src="./assets/Partner-3.jpg" 
+                   alt="Partner 3" 
+                   class="max-h-20 object-contain">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section id="get-involved-section" class="py-16 bg-slate-50" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="h-10 w-10 rounded-2xl bg-brandBlue/10 text-brandBlue inline-flex items-center justify-center">
+            <i class="fas fa-hands-helping"></i>
+          </span>
+          <div>
+            <h2 class="text-3xl font-semibold text-brandNavy">Support Our Work</h2>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- Donate -->
+          <div class="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-800/5 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandPink/10 text-brandPink">
+                <i class="fas fa-heart"></i>
+              </span>
+              <h3 class="text-xl font-semibold text-brandNavy">Donate</h3>
+            </div>
+            <p class="text-base text-slate-600 mb-4">
+              Fund scholarships, learning materials, and safe spaces. Every contribution helps a girl stay in school.
+            </p>
+            <div class="space-y-3">
+              <a href="#contact-form" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brandPink px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brandPink/30 transition hover:-translate-y-0.5 hover:shadow-xl">
+                <i class="fas fa-calendar"></i> Give Monthly
+              </a>
+              <a href="#contact-form" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brandPink px-6 py-3 text-sm font-semibold text-brandPink transition hover:bg-brandPink/10">
+                <i class="fas fa-gift"></i> One-Time Donation
+              </a>
+            </div>
+          </div>
+
+          <!-- Partner with Us -->
+          <div class="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-800/5 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandBlue/10 text-brandBlue">
+                <i class="fas fa-handshake"></i>
+              </span>
+              <h3 class="text-xl font-semibold text-brandNavy">Partner with Us</h3>
+            </div>
+            <p class="text-base text-slate-600 mb-4">
+              Partner with schools, NGOs, and community groups to bring our programmes to your location.
+            </p>
+            <a href="#contact-form" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brandBlue px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brandBlue/30 transition hover:-translate-y-0.5 hover:shadow-xl">
+              Explore Partnership <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Corporate Sponsorship -->
+          <div class="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-800/5 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandGreen/10 text-brandGreen">
+                <i class="fas fa-building"></i>
+              </span>
+              <h3 class="text-xl font-semibold text-brandNavy">Corporate Sponsorship</h3>
+            </div>
+            <p class="text-base text-slate-600 mb-4">
+              Sponsor programmes, learning hubs, or scholarship cohorts. Impact reporting aligned with CSR goals.
+            </p>
+            <a href="#contact-form" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brandGreen px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brandGreen/30 transition hover:-translate-y-0.5 hover:shadow-xl">
+              Discuss Sponsorship <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Volunteer -->
+          <div class="rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-lg shadow-slate-800/5 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandOrange/10 text-brandOrange">
+                <i class="fas fa-user-friends"></i>
+              </span>
+              <h3 class="text-xl font-semibold text-brandNavy">Volunteer</h3>
+            </div>
+            <p class="text-base text-slate-600 mb-4">
+              Volunteer your skills in mentoring, training, translation, or curriculum development. On-ground and virtual opportunities available.
+            </p>
+            <a href="#contact-form" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brandOrange px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brandOrange/30 transition hover:-translate-y-0.5 hover:shadow-xl">
+              Explore Volunteer Roles <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Share Our Work -->
+        <div class="mt-6 rounded-3xl bg-gradient-to-br from-brandBlue/10 via-brandPink/10 to-brandGreen/10 p-6 border border-brandBlue/20">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brandBlue">
+              <i class="fas fa-share-alt"></i>
+            </span>
+            <h3 class="text-xl font-semibold text-brandNavy">Share Our Work</h3>
+          </div>
+          <p class="text-base text-slate-600 mb-4">
+            Share our mission on social media and with your network. Help raise awareness about refugee girls' education.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brandBlue shadow-md hover:shadow-lg transition">
+              <i class="fab fa-facebook"></i> Share on Facebook
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brandBlue shadow-md hover:shadow-lg transition">
+              <i class="fab fa-twitter"></i> Share on Twitter
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brandBlue shadow-md hover:shadow-lg transition">
+              <i class="fab fa-linkedin"></i> Share on LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact-form" class="py-16 bg-white rounded-3xl" data-animate>
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <h2 class="text-3xl font-semibold text-brandNavy">Contact Us</h2>
+            <p class="mt-3 text-base text-slate-600">
+              Questions, partnership ideas, or want to learn more? Send us a message.
+            </p>
+            <ul class="mt-6 space-y-4 text-base text-slate-600">
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brandBlue/10 text-brandBlue"><i class="fas fa-map-marker-alt"></i></span>
+                <div>
+                  <p class="font-semibold text-brandNavy">Locations</p>
+                  <p class="text-sm">Kampala · Nairobi · Kigali · Addis Ababa · Juba · Khartoum</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brandBlue/10 text-brandBlue"><i class="fas fa-phone-alt"></i></span>
+                <div>
+                  <p class="font-semibold text-brandNavy">Phone</p>
+                  <p class="text-sm">+250 (0) 791 900 610</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brandBlue/10 text-brandBlue"><i class="fas fa-envelope"></i></span>
+                <div>
+                  <p class="font-semibold text-brandNavy">Email</p>
+                  <p class="text-sm"><a href="mailto:shecanlearn@gmail.com" class="text-brandBlue hover:underline">shecanlearn@gmail.com</a></p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Social Media -->
+            <div class="mt-6">
+              <p class="text-sm font-semibold text-brandNavy mb-3">Follow Us</p>
+              <div class="flex gap-3">
+                <a href="#" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue transition hover:bg-brandBlue hover:text-white" aria-label="Facebook">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue transition hover:bg-brandBlue hover:text-white" aria-label="Twitter">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue transition hover:bg-brandBlue hover:text-white" aria-label="LinkedIn">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue transition hover:bg-brandBlue hover:text-white" aria-label="Instagram">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <form id="contactForm" class="space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-inner shadow-slate-100">
+            <div>
+              <label for="fullName" class="block text-sm font-medium text-slate-700">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required
+                     class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-800 focus:border-brandBlue focus:ring-2 focus:ring-brandBlue/30">
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
+                <input type="email" id="email" name="email" required
+                       class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-800 focus:border-brandBlue focus:ring-2 focus:ring-brandBlue/30">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-700">Phone</label>
+                <input type="text" id="phone" name="phone"
+                       class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-800 focus:border-brandBlue focus:ring-2 focus:ring-brandBlue/30">
+              </div>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700">Message</label>
+              <textarea id="message" name="message" rows="5" required
+                        class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-800 focus:border-brandBlue focus:ring-2 focus:ring-brandBlue/30"></textarea>
+            </div>
+            <button type="submit"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brandBlue px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brandBlue/30 transition hover:-translate-y-0.5 hover:bg-brandIndigo">
+              Submit message
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            <p id="formStatus" class="text-sm font-medium text-brandBlue"></p>
+          </form>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-slate-900/80 py-8 text-center text-sm text-white/60">
+      <p>&copy; <span id="year"></span> SheCanLearn. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
